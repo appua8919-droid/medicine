@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRD: Medicine Reminder App</title>
+<style>
+  :root {
+    --ink: #1c2b2e;
+    --muted: #5b6b6e;
+    --accent: #1f7a6c;
+    --accent-light: #e6f3f0;
+    --border: #dde5e4;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header.doc-header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 30px;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .meta-table {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta-table div { margin-bottom: 4px; }
+  .meta-table span.label { font-weight: 600; color: var(--ink); display: inline-block; width: 140px; }
+
+  h2 {
+    font-size: 20px;
+    color: var(--accent);
+    margin-top: 44px;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  p { color: var(--ink); margin: 8px 0 14px; }
+  ul { padding-left: 22px; margin: 8px 0 16px; }
+  li { margin-bottom: 6px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 14.5px;
+    background: var(--card);
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  tr:nth-child(even) td { background: #fafcfb; }
+
+  .persona-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .persona-card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+
+  .feature-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  .feature-block h3 { margin-top: 0; color: var(--accent); }
+
+  .tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-right: 6px;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media print {
+    body { background: white; }
+    .feature-block, .persona-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-header">
+    <div class="eyebrow">HealthTech · Product Requirements Document</div>
+    <h1>Medicine Reminder App</h1>
+    <p style="margin:0; color: var(--muted);">A structured medication reminder system to help patients — especially the elderly — stay on track with prescriptions.</p>
+    <div class="meta-table">
+      <div><span class="label">Project</span> HealthTech — Medicine Reminder App</div>
+      <div><span class="label">Document Owner</span> [Your Name]</div>
+      <div><span class="label">Status</span> Draft v1.0</div>
+      <div><span class="label">Last Updated</span> July 8, 2026</div>
+    </div>
+  </header>
+
+  <h2>1. Overview</h2>
+  <p>A structured medication reminder application designed to help patients — particularly elderly users — stay on track with their prescriptions through scheduled reminders, adherence tracking, and caretaker oversight.</p>
+
+  <h2>2. Problem Statement</h2>
+  <p>Patients, especially elderly individuals managing multiple prescriptions, frequently miss doses due to the absence of a structured, reliable reminder system. Missed or incorrectly timed doses can lead to worsening health outcomes, hospital readmissions, and reduced treatment efficacy. Family members or caretakers often have no visibility into whether medications were actually taken, making it difficult to intervene early.</p>
+
+  <h2>3. Goals &amp; Objectives</h2>
+  <table>
+    <tr><th>Goal</th><th>Description</th></tr>
+    <tr><td>Reduce missed doses</td><td>Provide timely, reliable reminders across channels</td></tr>
+    <tr><td>Improve visibility</td><td>Give caretakers real-time insight into adherence</td></tr>
+    <tr><td>Simplify schedule management</td><td>Make it easy to set up and adjust complex, multi-drug regimens</td></tr>
+    <tr><td>Build trust</td><td>Ensure reminders are dependable enough that patients and caretakers rely on the app daily</td></tr>
+  </table>
+
+  <h2>4. Target Users</h2>
+  <ul>
+    <li><strong>Primary:</strong> Elderly patients managing one or more daily medications</li>
+    <li><strong>Secondary:</strong> Family members or professional caretakers monitoring a patient's adherence</li>
+    <li><strong>Tertiary:</strong> Adult patients managing chronic conditions requiring strict medication schedules</li>
+  </ul>
+
+  <h2>5. User Personas</h2>
+  <div class="persona-card">
+    <h4>Patient (Primary) — "Meena, 72"</h4>
+    <p style="margin:0;">Takes 4 medications daily at different times. Struggles to remember exact timing and occasionally forgets doses entirely, especially when routine is disrupted.</p>
+  </div>
+  <div class="persona-card">
+    <h4>Caretaker — "Arjun, 45"</h4>
+    <p style="margin:0;">Meena's son, lives separately. Wants peace of mind that his mother is taking medications correctly without having to call her every day.</p>
+  </div>
+
+  <h2>6. Deliverables &amp; Feature Requirements</h2>
+
+  <div class="feature-block">
+    <span class="tag">Core</span>
+    <h3>6.1 Medication Schedule Builder</h3>
+    <ul>
+      <li>Add medication with name, dosage, form (tablet, liquid, injection, etc.)</li>
+      <li>Set frequency (daily, specific days, custom intervals) and exact times per dose</li>
+      <li>Support multiple medications with overlapping/independent schedules</li>
+      <li>Edit, pause, or discontinue a medication</li>
+      <li>Option to attach instructions (e.g., "take with food")</li>
+      <li>Refill tracking / low-supply alerts (stretch goal)</li>
+    </ul>
+  </div>
+
+  <div class="feature-block">
+    <span class="tag">Core</span>
+    <h3>6.2 Push / Email Reminders</h3>
+    <ul>
+      <li>Push notifications (web push via PWA) at scheduled dose times</li>
+      <li>Email reminders as a fallback or secondary channel</li>
+      <li>Snooze and "mark as taken" actions directly from the notification</li>
+      <li>Escalation logic: if a dose isn't confirmed within a defined window, send a follow-up reminder</li>
+      <li>Configurable notification preferences (channel, lead time, sound/vibration for accessibility)</li>
+    </ul>
+  </div>
+
+  <div class="feature-block">
+    <span class="tag">Core</span>
+    <h3>6.3 Adherence Tracking</h3>
+    <ul>
+      <li>Log each dose as Taken, Missed, or Skipped, with timestamp</li>
+      <li>Adherence dashboard: daily, weekly, monthly views</li>
+      <li>Adherence rate calculation (% doses taken on time)</li>
+      <li>Historical log/export (e.g., CSV or PDF) for sharing with a physician</li>
+    </ul>
+  </div>
+
+  <div class="feature-block">
+    <span class="tag">Core</span>
+    <h3>6.4 Caretaker View</h3>
+    <ul>
+      <li>Caretaker account linked to one or more patient profiles (with patient consent)</li>
+      <li>Real-time visibility into upcoming and completed doses</li>
+      <li>Missed-dose alerts sent to caretaker</li>
+      <li>Read-only or limited-edit permissions, configurable by the patient</li>
+      <li>Support for multiple caretakers per patient (e.g., family + professional aide)</li>
+    </ul>
+  </div>
+
+  <h2>7. Non-Functional Requirements</h2>
+  <ul>
+    <li><strong>Accessibility:</strong> Large text options, high-contrast mode, simple navigation suited to elderly and low-tech-literacy users</li>
+    <li><strong>Reliability:</strong> Notification delivery must be dependable even with the app closed (PWA background sync/service workers)</li>
+    <li><strong>Performance:</strong> App should load in under 2 seconds on average mobile connections</li>
+    <li><strong>Offline support:</strong> Core schedule data should be viewable offline; sync when reconnected</li>
+    <li><strong>Privacy &amp; Security:</strong> Health data encrypted at rest and in transit; caretaker access must be explicitly granted by the patient (HIPAA-aligned handling recommended, even if not formally certified at MVP stage)</li>
+  </ul>
+
+  <h2>8. Suggested Technical Stack</h2>
+  <table>
+    <tr><th>Layer</th><th>Technology</th></tr>
+    <tr><td>Frontend</td><td>React</td></tr>
+    <tr><td>App Type</td><td>Progressive Web App (PWA) — installable, offline-capable, push-enabled</td></tr>
+    <tr><td>Backend / Infra</td><td>Firebase (Auth, Firestore/Realtime DB, Cloud Functions, Cloud Messaging for push)</td></tr>
+    <tr><td>Notifications</td><td>Firebase Cloud Messaging (push), Firebase Extensions or a transactional email service (email)</td></tr>
+  </table>
+
+  <h2>9. Success Metrics</h2>
+  <ul>
+    <li><strong>Adherence rate improvement:</strong> Target increase in on-time dose completion (e.g., baseline vs. post-adoption)</li>
+    <li><strong>Notification reliability:</strong> &gt;98% successful delivery rate for scheduled reminders</li>
+    <li><strong>Caretaker engagement:</strong> % of patients with at least one linked, active caretaker</li>
+    <li><strong>Retention:</strong> 30-day and 90-day active user retention</li>
+    <li><strong>User-reported missed doses:</strong> Reduction over time, tracked via in-app logs</li>
+  </ul>
+
+  <h2>10. Out of Scope (MVP)</h2>
+  <ul>
+    <li>Direct integration with pharmacy systems for automatic refill ordering</li>
+    <li>Medication interaction/drug-conflict checking</li>
+    <li>Native iOS/Android apps (PWA only for MVP)</li>
+    <li>Voice-assistant integration</li>
+  </ul>
+
+  <h2>11. Open Questions / Risks</h2>
+  <ul>
+    <li>How is patient consent captured and revoked for caretaker access?</li>
+    <li>What is the fallback if a user has no smartphone or reliable internet (SMS reminders as a future channel)?</li>
+    <li>Regulatory considerations if the app later stores clinical data more formally (HIPAA/local health data regulations)</li>
+    <li>Notification fatigue: need to balance reminder frequency against annoyance/dismissal</li>
+  </ul>
+
+  <h2>12. Milestones (Suggested)</h2>
+  <table>
+    <tr><th>Phase</th><th>Scope</th></tr>
+    <tr><td>MVP</td><td>Schedule builder, push + email reminders, basic adherence log</td></tr>
+    <tr><td>V1.1</td><td>Caretaker view, adherence dashboard, escalation reminders</td></tr>
+    <tr><td>V1.2</td><td>Offline support, accessibility refinements, export/reporting</td></tr>
+    <tr><td>Future</td><td>SMS reminders, refill tracking, pharmacy integration</td></tr>
+  </table>
+
+  <footer>Medicine Reminder App — Product Requirements Document · Draft v1.0</footer>
+
+</div>
+</body>
+</html>
