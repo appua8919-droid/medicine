@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Medicine Reminder App — Architecture</title>
+<style>
+  body { background: #fbfaf7; font-family: -apple-system, "Segoe UI", sans-serif; padding: 30px; }
+  .card { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #dde5e4; border-radius: 12px; padding: 20px; }
+  svg { width: 100%; height: auto; }
+  .box { fill: #ffffff; stroke: #5f5e5a; }
+  .container { fill: #f1efe8; stroke: #888780; }
+  .tier-client { fill: #EEEDFE; stroke: #534AB7; }
+  .tier-firebase { fill: #E1F5EE; stroke: #0F6E56; }
+  .tier-notify { fill: #FAECE7; stroke: #993C1D; }
+  .title { font-size: 14px; font-weight: 600; fill: #2C2C2A; }
+  .subtitle { font-size: 12px; fill: #5f5e5a; }
+  .container-title { font-size: 14px; font-weight: 600; fill: #444441; }
+  .container-subtitle { font-size: 12px; fill: #5f5e5a; }
+  .conn { stroke: #5f5e5a; stroke-width: 1.5; fill: none; }
+  .conn-dashed { stroke: #888780; stroke-width: 1; fill: none; stroke-dasharray: 4 4; }
+  .label { font-size: 12px; fill: #5f5e5a; }
+</style>
+</head>
+<body>
+<div class="card">
+<svg viewBox="0 0 680 616" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Client tier -->
+  <rect class="container" x="140" y="30" width="400" height="146" rx="20" stroke-width="0.5"/>
+  <text class="container-title" x="340" y="62" text-anchor="middle" dominant-baseline="central">Client (PWA)</text>
+  <text class="container-subtitle" x="340" y="80" text-anchor="middle" dominant-baseline="central">Runs in the browser, installable</text>
+
+  <rect class="tier-client" x="160" y="100" width="150" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="235" y="118" text-anchor="middle" dominant-baseline="central">React UI</text>
+  <text class="subtitle" x="235" y="136" text-anchor="middle" dominant-baseline="central">User interface</text>
+
+  <rect class="tier-client" x="330" y="100" width="190" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="425" y="118" text-anchor="middle" dominant-baseline="central">Service worker</text>
+  <text class="subtitle" x="425" y="136" text-anchor="middle" dominant-baseline="central">Handles offline &amp; push</text>
+
+  <line x1="340" y1="176" x2="340" y2="230" class="conn" marker-end="url(#arrow)"/>
+  <text class="label" x="350" y="203" dominant-baseline="central">Reads &amp; writes data</text>
+
+  <!-- Firebase tier -->
+  <rect class="container" x="80" y="230" width="520" height="146" rx="20" stroke-width="0.5"/>
+  <text class="container-title" x="340" y="262" text-anchor="middle" dominant-baseline="central">Firebase backend</text>
+  <text class="container-subtitle" x="340" y="280" text-anchor="middle" dominant-baseline="central">Serverless services</text>
+
+  <rect class="tier-firebase" x="100" y="300" width="150" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="175" y="318" text-anchor="middle" dominant-baseline="central">Auth</text>
+  <text class="subtitle" x="175" y="336" text-anchor="middle" dominant-baseline="central">Sign-in, sessions</text>
+
+  <rect class="tier-firebase" x="270" y="300" width="140" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="340" y="318" text-anchor="middle" dominant-baseline="central">Firestore</text>
+  <text class="subtitle" x="340" y="336" text-anchor="middle" dominant-baseline="central">Schedules &amp; logs</text>
+
+  <rect class="tier-firebase" x="430" y="300" width="150" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="505" y="318" text-anchor="middle" dominant-baseline="central">Cloud functions</text>
+  <text class="subtitle" x="505" y="336" text-anchor="middle" dominant-baseline="central">Reminder logic</text>
+
+  <line x1="340" y1="376" x2="340" y2="430" class="conn" marker-end="url(#arrow)"/>
+  <text class="label" x="350" y="403" dominant-baseline="central">Triggers reminders</text>
+
+  <!-- Notification tier -->
+  <rect class="container" x="155" y="430" width="370" height="146" rx="20" stroke-width="0.5"/>
+  <text class="container-title" x="340" y="462" text-anchor="middle" dominant-baseline="central">Notification layer</text>
+  <text class="container-subtitle" x="340" y="480" text-anchor="middle" dominant-baseline="central">Delivers reminders</text>
+
+  <rect class="tier-notify" x="175" y="500" width="150" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="250" y="518" text-anchor="middle" dominant-baseline="central">FCM push</text>
+  <text class="subtitle" x="250" y="536" text-anchor="middle" dominant-baseline="central">Mobile &amp; web push</text>
+
+  <rect class="tier-notify" x="345" y="500" width="160" height="56" rx="10" stroke-width="0.5"/>
+  <text class="title" x="425" y="518" text-anchor="middle" dominant-baseline="central">Email service</text>
+  <text class="subtitle" x="425" y="536" text-anchor="middle" dominant-baseline="central">Fallback channel</text>
+
+  <!-- Delivery loop back to client -->
+  <path d="M525 503 L615 503 L615 103 L540 103" class="conn-dashed" marker-end="url(#arrow)"/>
+</svg>
+</div>
+</body>
+</html>
